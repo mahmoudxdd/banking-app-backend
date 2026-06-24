@@ -9,5 +9,4 @@ public class ProjetStageApplication {
     public static void main(String[] args) {
         SpringApplication.run(ProjetStageApplication.class, args);
     }
-
 }
