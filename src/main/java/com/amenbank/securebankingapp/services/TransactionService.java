@@ -1,13 +1,14 @@
 package com.amenbank.securebankingapp.services;
 
+import com.amenbank.securebankingapp.dto.TransferRequest;
+import com.amenbank.securebankingapp.dto.TransferResponse;
 import com.amenbank.securebankingapp.entities.Transaction;
+import org.springframework.security.core.Authentication;
 
 import java.util.List;
 
 public interface TransactionService {
-    Transaction createTransaction(Transaction transaction);
-    Transaction getTransactionById(Long id);
-    List<Transaction> getAllTransactions();
-    Transaction updateTransaction(Long id, Transaction transaction);
-    void deleteTransaction(Long id);
+    TransferResponse initiateTransfer(TransferRequest request, Authentication authentication);
+    TransferResponse confirmTransfer(String transferToken, String otp, Authentication authentication);
+    List<Transaction> getTransactionsByAccount(Long accountId, Authentication authentication);
 }

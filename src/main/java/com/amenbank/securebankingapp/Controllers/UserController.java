@@ -3,7 +3,12 @@ package com.amenbank.securebankingapp.Controllers;
 import com.amenbank.securebankingapp.entities.User;
 import com.amenbank.securebankingapp.services.UserServiceImp;
 import lombok.AllArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @RestController
 @AllArgsConstructor
@@ -25,5 +30,6 @@ public class UserController {
     public CsrfToken getCsrfToken(@Parameter(hidden = true) CsrfToken csrfToken) {
         return csrfToken;
     }*/
+
 
 }

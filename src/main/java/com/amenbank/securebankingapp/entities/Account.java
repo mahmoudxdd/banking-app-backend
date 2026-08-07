@@ -1,5 +1,6 @@
 package com.amenbank.securebankingapp.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -26,8 +27,10 @@ public class Account {
     @ManyToOne(cascade = CascadeType.ALL)
     User user;
     @OneToMany(mappedBy = "sender")
+    @JsonIgnore
     List<Transaction> outgoingTransactions;
     @OneToMany(mappedBy = "receiver")
+    @JsonIgnore
     List<Transaction> incomingTransactions;
 
 }

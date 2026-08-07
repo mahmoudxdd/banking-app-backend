@@ -1,0 +1,7 @@
+package com.amenbank.securebankingapp.exceptions;
+
+public class PasswordExpiredException extends RuntimeException {
+    public PasswordExpiredException(String message) {
+        super(message);
+    }
+}

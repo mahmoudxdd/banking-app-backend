@@ -1,24 +1,8 @@
 package com.amenbank.securebankingapp.security;
 
-import jakarta.annotation.PostConstruct;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
-
-@Component
 public class SecurityConstants {
+    public static final long JWT_EXPIRATION = 900000;
+    public static final String JWT_SECRET = "7f5196aff849f5491b4f5e719bc3f9833a9ebea622a75800d7c25757fb4edb40";
 
-    public static String JWT_SECRET;
-    public static long JWT_EXPIRATION;
 
-    @Value("${JWT_SECRET}")
-    private String jwtSecret;
-
-    @Value("${JWT_EXPIRATION}")
-    private long jwtExpiration;
-
-    @PostConstruct
-    public void init() {
-        JWT_SECRET = jwtSecret;
-        JWT_EXPIRATION = jwtExpiration;
-    }
 }
